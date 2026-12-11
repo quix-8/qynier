@@ -1,35 +1,69 @@
+from abc import ABC
 from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
+from typing import Awaitable, Callable, Literal
+from uuid import UUID
 
+@dataclass(frozen=True)
+class ID(ABC):
+    value: UUID
 
-@dataclass
+@dataclass(frozen=True)
+class UserID(ID):
+    value: UUID
+
+@dataclass(frozen=True)
+class ChatID(ID):
+    value: UUID
+
+@dataclass(frozen=True)
+class WorkspaceID(ID):
+    value: UUID
+
+@dataclass(frozen=True)
+class MessageID(ID):
+    value: UUID
+
+@dataclass(frozen=True)
+class Attachment:
+    kind: Literal["voice", "image", "file"]
+    mime: str
+    fetch: Callable[[], Awaitable[bytes]]
+    duration: float | None = None
+    transcript: str | None = None
+
+# Нужно разобратсья логином и паролем или ключем или линком
+@dataclass(frozen=True)
 class User:
-    id: int
-    display_name: str
-
-@dataclass
-class Chat:
-    id: int
+    id: UserID
     name: str
 
-@dataclass
-class Workspace:
-    id: int
+@dataclass(frozen=True)
+class Chat:
+    id: ChatID
+    workspace: WorkspaceID
+    name: str
 
-@dataclass
+@dataclass(frozen=True)
+class Workspace:
+    id: WorkspaceID
+
+@dataclass(frozen=True)
 class Message:
-    id: int
+    id: MessageID
+    chat: ChatID
     text: str
+    attachment: Attachment
     sender: User
     datetime: datetime
 
-@dataclass
+@dataclass(frozen=True)
 class Membership:
-    user_id: int
-    workspace_id: int
+    user_id: UserID
+    workspace_id: WorkspaceID
 
-@dataclass
+@dataclass(frozen=True)
 class IncomingCommand:
     sender: User
     chat: Chat
