@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "quix_" }]
-dependencies = []
+dependencies = ["aiogram>=3.0,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
