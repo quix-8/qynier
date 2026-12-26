@@ -13,7 +13,7 @@ class DataRepo(ABC):
         ...
 
     @abstractmethod
-    def push_message(self, msg: Message):
+    async def push_message(self, msg: Message):
         ...
 
     @abstractmethod
