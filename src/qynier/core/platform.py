@@ -1,6 +1,8 @@
 from abc import ABC, abstractmethod
 from typing import Protocol
 
+from qynier.core.dataclasses import ChatID
+
 class BaseAdapter(Protocol):
 
     def to_income(self):
@@ -16,13 +18,13 @@ class Platform(ABC):
         ...
 
     @abstractmethod
-    def get_history(self):
+    def get_history(self, chat_id: ChatID):
         ...
 
     @abstractmethod
-    def start(self):
+    async def start(self) -> None:
         ...
 
     @abstractmethod
-    def stop(self):
+    async def stop(self) -> None:
         ...

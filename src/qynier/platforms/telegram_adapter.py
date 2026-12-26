@@ -67,7 +67,7 @@ class TelegramAdapter:
             id=cast(MessageID, self._external_id("message", self._message.message_id)),
             chat=self._chat().id,
             text=text,
-            attachment=cast(Attachment, None),
+            attachment= None,
             sender=self._user(),
             datetime=self._message.date,
         )

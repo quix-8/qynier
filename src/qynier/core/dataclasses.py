@@ -54,7 +54,7 @@ class Message:
     id: MessageID
     chat: ChatID
     text: str
-    attachment: Attachment
+    attachment: Attachment | None
     sender: User
     datetime: datetime
 
